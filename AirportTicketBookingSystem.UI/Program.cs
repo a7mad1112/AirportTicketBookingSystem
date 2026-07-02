@@ -10,7 +10,7 @@ class Program
 
         var metadataService = new MetadataService();
 
-        var flightRules = metadataService.GetValidationRules<Flight>();
+        var flightRules = metadataService.GetValidationRules<Booking>();
 
         Console.WriteLine("Hello World!");
         foreach (var rule in flightRules)

@@ -5,9 +5,8 @@ namespace AirportTicketBookingSystem.Domain.Entities;
 
 public class Flight
 {
-    [Required(ErrorMessage = "Flight id is required.")]
     [Display(Name = "Flight ID")]
-    public Guid? Id { get; set; } = Guid.NewGuid();
+    public Guid Id { get; set; } = Guid.NewGuid();
 
     [Required(ErrorMessage = "Departure Country is required.")]
     [Display(Name = "Departure Country")]
@@ -20,7 +19,7 @@ public class Flight
     [Required(ErrorMessage = "Departure Date is required.")]
     [FutureDate(ErrorMessage = "Departure Date must be a future date.")]
     [Display(Name = "Departure Date")]
-    public DateTime? DepartureDate { get; set; }
+    public DateTime DepartureDate { get; set; }
 
     [Required(ErrorMessage = "Departure Airport is required.")]
     [Display(Name = "Departure Airport")]
@@ -30,8 +29,7 @@ public class Flight
     [Display(Name = "Arrival Airport")]
     public string ArrivalAirport { get; set; }
 
-    [Required(ErrorMessage = "Base Price is required.")]
     [Range(1, 10000, ErrorMessage = "Base Price must be between $1 and $10,000.")]
     [Display(Name = "Base Price")]
-    public decimal? BasePrice { get; set; }
+    public decimal BasePrice { get; set; }
 }
