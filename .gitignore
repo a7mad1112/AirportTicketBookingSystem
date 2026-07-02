@@ -1,0 +1,59 @@
+# ==========================================
+# .NET / C# Base
+# ==========================================
+# Build results
+[Bb]in/
+[Oo]bj/
+
+# User-specific project files
+*.user
+*.userosscache
+*.sln.docstates
+
+# NuGet Packages
+*.nupkg
+[Pp]ackages/
+project.lock.json
+project.assets.json
+
+# Test results
+[Tt]est[Rr]esult*/
+[Bb]uild[Ll]og.*
+*.trx
+*.testsettings
+
+# ==========================================
+# JetBrains Rider / ReSharper
+# ==========================================
+# Rider local workspace and settings
+.idea/
+*.sln.iml
+*.DotSettings.user
+
+# ReSharper local files
+_ReSharper*/
+*.[Rr]e[Ss]harper
+*.DotSettings.user
+
+# ==========================================
+# Operating System
+# ==========================================
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# ==========================================
+# Airport Ticket Booking System (Custom)
+# ==========================================
+# Ignore local file storage and mock data to prevent polluting the git repository
+/data/
+/imports/
+*.json
+!appsettings.json
+*.csv
