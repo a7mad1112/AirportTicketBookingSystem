@@ -1,9 +1,24 @@
-﻿namespace AirportTicketBookingSystem.UI;
+﻿using AirportTicketBookingSystem.Application.Classes;
+using AirportTicketBookingSystem.Domain.Entities;
+
+namespace AirportTicketBookingSystem.UI;
 
 class Program
 {
     static void Main(string[] args)
     {
-        Console.WriteLine("Hello, World!");
+
+        var metadataService = new MetadataService();
+
+        var flightRules = metadataService.GetValidationRules<Flight>();
+
+        Console.WriteLine("Hello World!");
+        foreach (var rule in flightRules)
+        {
+            Console.WriteLine($"* {rule.Key}:");
+            Console.WriteLine($"    {rule.Value}");
+            Console.WriteLine();
+        }
+        
     }
 }
