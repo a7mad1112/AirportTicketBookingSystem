@@ -1,3 +1,6 @@
 <Solution>
+  <Project Path="AirportTicketBookingSystem.Application/AirportTicketBookingSystem.Application.csproj" />
+  <Project Path="AirportTicketBookingSystem.Domain/AirportTicketBookingSystem.Domain.csproj" />
+  <Project Path="AirportTicketBookingSystem.Infrastructure/AirportTicketBookingSystem.Infrastructure.csproj" />
   <Project Path="AirportTicketBookingSystem.UI/AirportTicketBookingSystem.UI.csproj" />
 </Solution>
