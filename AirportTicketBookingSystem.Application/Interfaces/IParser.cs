@@ -2,7 +2,7 @@ using AirportTicketBookingSystem.Domain.Entities;
 
 namespace AirportTicketBookingSystem.Application.Interfaces;
 
-public interface IFlightParser
+public interface IParser<T>
 {
-    IEnumerable<Flight> Parse(string filePath);
+    IEnumerable<T> Parse(string filePath);
 }

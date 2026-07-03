@@ -6,9 +6,9 @@ namespace AirportTicketBookingSystem.Application.Services;
 
 public class BatchUploadService : IBatchUploadService
 {
-    private readonly IFlightParser _parser;
+    private readonly IParser<Flight> _parser;
 
-    public BatchUploadService(IFlightParser parser)
+    public BatchUploadService(IParser<Flight> parser)
     {
         _parser = parser;
     }
