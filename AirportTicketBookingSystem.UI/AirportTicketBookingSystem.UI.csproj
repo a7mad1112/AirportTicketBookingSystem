@@ -9,6 +9,16 @@
 
     <ItemGroup>
       <ProjectReference Include="..\AirportTicketBookingSystem.Application\AirportTicketBookingSystem.Application.csproj" />
+      <ProjectReference Include="..\AirportTicketBookingSystem.Infrastructure\AirportTicketBookingSystem.Infrastructure.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <None Update="bad_flights.csv">
+        <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      </None>
+      <None Update="good_flights.csv">
+        <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      </None>
     </ItemGroup>
 
 </Project>
