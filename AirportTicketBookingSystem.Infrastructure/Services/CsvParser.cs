@@ -6,12 +6,12 @@ using CsvHelper.Configuration;
 
 namespace AirportTicketBookingSystem.Infrastructure.Services;
 
-public class CsvFlightParser : IFlightParser
+public class CsvParser<T> : IParser<T>
 {
-    public IEnumerable<Flight> Parse(string filePath)
+    public IEnumerable<T> Parse(string filePath)
     {
         using var reader = new StreamReader(filePath);
         using var csv = new CsvReader(reader, CultureInfo.InvariantCulture);
-        return csv.GetRecords<Flight>().ToList();
+        return csv.GetRecords<T>().ToList();
     }
 }
