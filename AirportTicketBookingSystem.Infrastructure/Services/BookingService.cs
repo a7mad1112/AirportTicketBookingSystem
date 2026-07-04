@@ -5,16 +5,10 @@ using AirportTicketBookingSystem.Domain.Enums;
 
 namespace AirportTicketBookingSystem.Infrastructure.Services;
 
-public class BookingService : IBookingService
+public class BookingService(IParser<Flight> flightParser, IParser<Booking> bookingParser) : IBookingService
 {
-    private readonly IParser<Flight> _flightParser;
-    private readonly IParser<Booking> _bookingParser;
-
-    public BookingService(IParser<Flight> flightParser, IParser<Booking> bookingParser)
-    {
-        _flightParser = flightParser;
-        _bookingParser = bookingParser;
-    }
+    private readonly IParser<Flight> _flightParser = flightParser;
+    private readonly IParser<Booking> _bookingParser = bookingParser;
 
     public IEnumerable<Booking> FilterBookings(BookingFilterDTO rules)
     {

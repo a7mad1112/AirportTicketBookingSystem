@@ -4,14 +4,9 @@ using AirportTicketBookingSystem.Domain.Entities;
 
 namespace AirportTicketBookingSystem.Application.Services;
 
-public class BatchUploadService : IBatchUploadService
+public class BatchUploadService(IParser<Flight> parser) : IBatchUploadService
 {
-    private readonly IParser<Flight> _parser;
-
-    public BatchUploadService(IParser<Flight> parser)
-    {
-        _parser = parser;
-    }
+    private readonly IParser<Flight> _parser = parser;
 
     public (bool IsUploaded, List<string> Errors) UploadFlights(string filePath)
     {
