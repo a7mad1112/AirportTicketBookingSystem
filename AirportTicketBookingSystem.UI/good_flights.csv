@@ -1,0 +1,3 @@
+Id,DepartureCountry,DestinationCountry,DepartureDate,DepartureAirport,ArrivalAirport,BasePrice
+00000000-0000-0000-0000-000000000001,USA,UK,2026-12-01,JFK,LHR,500
+00000000-0000-0000-0000-000000000002,Canada,France,2026-12-05,YYZ,CDG,750

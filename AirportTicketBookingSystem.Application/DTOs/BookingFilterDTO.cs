@@ -2,7 +2,7 @@ using AirportTicketBookingSystem.Domain.Enums;
 
 namespace AirportTicketBookingSystem.Application.DTOs;
 
-public class BookingFilterDTO
+public record class BookingFilterDTO
 {
     public Guid? FlightId { get; set; }
     public decimal? MinPrice { get; set; }
