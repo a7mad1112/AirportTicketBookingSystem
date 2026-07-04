@@ -5,6 +5,7 @@ using AirportTicketBookingSystem.Application.Services;
 using AirportTicketBookingSystem.Domain.Entities;
 using AirportTicketBookingSystem.Domain.Enums;
 using AirportTicketBookingSystem.Infrastructure.Services;
+using AirportTicketBookingSystem.UI.Extensions;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace AirportTicketBookingSystem.UI;
@@ -14,11 +15,7 @@ class Program
     static async Task Main(string[] args)
     {
         var services = new ServiceCollection();
-
-        services.AddSingleton<IMetadataService, MetadataService>();
-        services.AddSingleton(typeof(IParser<>), typeof(CsvParser<>));
-        services.AddSingleton<IBatchUploadService, BatchUploadService>();
-        services.AddSingleton<IBookingService, BookingService>();
+        services.AddConfig();
 
         var serviceProvider = services.BuildServiceProvider();
 
