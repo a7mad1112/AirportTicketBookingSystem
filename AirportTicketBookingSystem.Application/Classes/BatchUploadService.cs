@@ -4,19 +4,14 @@ using AirportTicketBookingSystem.Domain.Entities;
 
 namespace AirportTicketBookingSystem.Application.Services;
 
-public class BatchUploadService : IBatchUploadService
+public class BatchUploadService(IParser<Flight> parser) : IBatchUploadService
 {
-    private readonly IParser<Flight> _parser;
+    private readonly IParser<Flight> _parser = parser;
 
-    public BatchUploadService(IParser<Flight> parser)
-    {
-        _parser = parser;
-    }
-
-    public (bool IsUploaded, List<string> Errors) UploadFlights(string filePath)
+    public async Task<(bool IsUploaded, List<string> Errors)> UploadFlights(string filePath)
     {
         var errors = new List<string>();
-        var flights = _parser.Parse(filePath);
+        var flights = await _parser.Parse(filePath);
 
         // validate the parsed objects
         int row = 1;
@@ -27,8 +22,10 @@ public class BatchUploadService : IBatchUploadService
             {
                 foreach (var err in results) errors.Add($"Row {row}: {err.ErrorMessage}");
             }
+
             row++;
         }
+
         return (errors.Count == 0, errors);
     }
 }

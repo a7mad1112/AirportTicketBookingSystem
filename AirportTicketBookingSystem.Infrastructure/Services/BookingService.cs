@@ -5,21 +5,15 @@ using AirportTicketBookingSystem.Domain.Enums;
 
 namespace AirportTicketBookingSystem.Infrastructure.Services;
 
-public class BookingService : IBookingService
+public class BookingService(IParser<Flight> flightParser, IParser<Booking> bookingParser) : IBookingService
 {
-    private readonly IParser<Flight> _flightParser;
-    private readonly IParser<Booking> _bookingParser;
+    private readonly IParser<Flight> _flightParser = flightParser;
+    private readonly IParser<Booking> _bookingParser = bookingParser;
 
-    public BookingService(IParser<Flight> flightParser, IParser<Booking> bookingParser)
+    public async Task<IEnumerable<Booking>> FilterBookings(BookingFilterDTO rules)
     {
-        _flightParser = flightParser;
-        _bookingParser = bookingParser;
-    }
-
-    public IEnumerable<Booking> FilterBookings(BookingFilterDTO rules)
-    {
-        var bookings = _bookingParser.Parse("bookings.csv");
-        var flights = _flightParser.Parse("good_flights.csv");
+        var bookings = await _bookingParser.Parse("bookings.csv");
+        var flights = await _flightParser.Parse("good_flights.csv");
 
         // Joining the data together
         var query = from b in bookings
