@@ -8,10 +8,16 @@ namespace AirportTicketBookingSystem.Infrastructure.Services;
 
 public class CsvParser<T> : IParser<T>
 {
-    public IEnumerable<T> Parse(string filePath)
+    public async Task<IEnumerable<T>> Parse(string filePath)
     {
         using var reader = new StreamReader(filePath);
         using var csv = new CsvReader(reader, CultureInfo.InvariantCulture);
-        return csv.GetRecords<T>().ToList();
+        var records = new List<T>();
+        await foreach (var record in csv.GetRecordsAsync<T>())
+        {
+            records.Add(record);
+        }
+
+        return records;
     }
 }

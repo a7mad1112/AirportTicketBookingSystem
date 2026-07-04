@@ -5,5 +5,5 @@ namespace AirportTicketBookingSystem.Application.Interfaces;
 
 public interface IBookingService
 {
-    IEnumerable<Booking> FilterBookings(BookingFilterDTO rules);
+    Task<IEnumerable<Booking>> FilterBookings(BookingFilterDTO rules);
 }

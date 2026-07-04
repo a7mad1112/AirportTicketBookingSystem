@@ -11,7 +11,7 @@ namespace AirportTicketBookingSystem.UI;
 
 class Program
 {
-    static void Main(string[] args)
+    static async Task Main(string[] args)
     {
         var services = new ServiceCollection();
 
@@ -73,7 +73,7 @@ class Program
                     if (Enum.TryParse<FlightClass>(classInput, out var fClass))
                         dto.FlightClass = fClass;
 
-                    var filtered = filterService.FilterBookings(dto);
+                    var filtered = await filterService.FilterBookings(dto);
 
                     Console.WriteLine($"--- Found {filtered.Count()} bookings ---");
                     foreach (var b in filtered)
@@ -84,7 +84,7 @@ class Program
                     break;
                 case "2":
                     var batchService = serviceProvider.GetRequiredService<IBatchUploadService>();
-                    (bool IsUploaded, List<string> Errors) result = batchService.UploadFlights("bad_flights.csv");
+                    var result = await batchService.UploadFlights("bad_flights.csv");
                     if (result.IsUploaded)
                     {
                         Console.WriteLine("Uploaded Flights Successfully!");
